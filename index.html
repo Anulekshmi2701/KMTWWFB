@@ -41,77 +41,8 @@
 
 
 <!-- Topbar Start (Visible on Mobile & Desktop) -->
-<div class="container-fluid px-3 px-lg-5 py-1 py-lg-0" style="background-color: #5A0E24;">
-    <div class="row gx-0 align-items-center">
-        <!-- Email & Phone (Email hidden on tiny mobile screens to save space, Phone visible) -->
-        <div class="col-6 col-lg-6 text-start">
-            <div class="d-flex align-items-center">
-                <a href="mailto:motor.worker@gmail.com" class="me-4 d-none d-md-inline-block" style="color: #FAF3E1;">
-                    <i class="fas fa-envelope me-2" style="color: #E4B028;"></i>motor.worker@gmail.com
-                </a>
-                <a href="tel:04742742818" class="me-0 small" style="color: #FAF3E1;">
-                    <i class="fas fa-phone-alt me-1 me-lg-2" style="color: #E4B028;"></i>0474-2742818
-                </a>
-            </div>
-        </div>
-
-        <!-- Social Icons (Desktop only) + Language Toggle Button (Mobile & Desktop) -->
-        <div class="col-6 col-lg-6 text-end">
-            <div class="d-inline-flex align-items-center social-icons" style="height: 40px;">
-                <a class="btn btn-sm btn-outline-light btn-square rounded-circle me-2 d-none d-lg-inline-flex" href=""><i class="fab fa-twitter fw-normal"></i></a>
-                <a class="btn btn-sm btn-outline-light btn-square rounded-circle me-2 d-none d-lg-inline-flex" href=""><i class="fab fa-facebook-f fw-normal"></i></a>
-                <a class="btn btn-sm btn-outline-light btn-square rounded-circle me-2 d-none d-lg-inline-flex" href=""><i class="fab fa-linkedin-in fw-normal"></i></a>
-                <a class="btn btn-sm btn-outline-light btn-square rounded-circle me-2 d-none d-lg-inline-flex" href=""><i class="fab fa-instagram fw-normal"></i></a>
-                <a class="btn btn-sm btn-outline-light btn-square rounded-circle d-none d-lg-inline-flex" href=""><i class="fab fa-youtube fw-normal"></i></a>
-                <!-- js/language.js will automatically place the Malayalam/English button right here! -->
-            </div>
-        </div>
-    </div>
-</div>
-<!-- Topbar End -->
-
-        <!-- Navbar & Hero Start -->
-        <div class="container-fluid nav-bar p-0">
-            <nav class="navbar navbar-expand-lg navbar-light bg-white px-4 px-lg-5 py-3 py-lg-0">
-                <a href="" class="navbar-brand p-0">
-                    <h1 class="display-8 m-0" style="color: #124D1C;"><img src="img/logo.png" class="img-fluid" alt="KMTWWFB logo">KMTWWFB</h1>
-                </a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
-                    <span class="fa fa-bars"></span>
-                </button>
-                <div class="collapse navbar-collapse" id="navbarCollapse">
-                    <div class="navbar-nav ms-auto py-0">
-                        <a href="index.html" class="nav-item nav-link active">Home</a>
-                        
-                        <a href="about.html" class="nav-item nav-link">About</a>
-                        <a href="gallery.html" class="nav-item nav-link">Gallery</a>
-                        <a href="welfare.html" class="nav-item nav-link">Welfare Benefits</a>
-
-
-                        <!-- <div class="nav-item dropdown">
-                            <a href="#" class="nav-link" data-bs-toggle="dropdown"><span class="dropdown-toggle">Pages</span></a>
-                            <div class="dropdown-menu m-0">
-                                <a href="feature.html" class="dropdown-item">Feature</a>
-                                <a href="" class="dropdown-item">Countries</a>
-                                <a href="" class="dropdown-item">Testimonial</a>
-                                <a href="" class="dropdown-item">Training</a>
-                                <a href="" class="dropdown-item">404 Page</a>
-                            </div>
-                        </div> -->
-                        <a href="contact.html" class="nav-item nav-link">Contact</a>
-                    </div>
-                    <button class="btn btn-md-square mb-3 mb-md-3 mb-lg-0 me-3" data-bs-toggle="modal" data-bs-target="#searchModal" style="background-color: #124D1C; color: #E4B028;"><i class="fas fa-search"></i></button>
-                    <!-- <a href="" class="btn rounded-pill py-2 px-4 px-lg-3 mb-3 mb-md-3 mb-lg-0" style="background-color: #124D1C; color: #FFFFFF;">ADMIN LOGIN</a> -->
-                    <a href="login.html" class="btn rounded-pill py-2 px-4 px-lg-3 mb-3 mb-md-3 mb-lg-0" style="background-color: #124D1C; color: #FFFFFF;">ADMIN LOGIN</a>
-                    <button type="button" id="kmtLangToggleBtn" class="btn rounded-pill py-2 px-3 ms-lg-3 mb-3 mb-md-3 mb-lg-0 fw-bold d-inline-flex align-items-center gap-2 notranslate kmt-lang-btn"
-    style="background-color: #FAF3E1; color: #5A0E24; border: 1.5px solid #E4B028; font-size: 13px; cursor: pointer;">
-    <i class="fas fa-globe" style="color: #C89211;"></i>
-    <span id="kmtLangBtnText">മലയാളം</span>
-</button>
-                </div>
-            </nav>
-        </div>
-        <!-- Navbar & Hero End -->
+<!-- Common Topbar & Navbar Placeholder -->
+<div id="kmtCommonHeader"></div>
 
 <!-- Carousel Start -->
 <div class="carousel-header">
@@ -1109,6 +1040,8 @@
 <script src="js/main.js"></script>
 <script src="js/chatbot.js"></script>
 <script src="js/language.js"></script>
+<script src="js/search.js"></script>
+<script src="js/navbar.js"></script>
 
 </body>
 </html>

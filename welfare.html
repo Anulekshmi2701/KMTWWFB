@@ -67,62 +67,9 @@
         </div>
     </div>
     <!-- Spinner End -->
+<!-- Common Topbar & Navbar Placeholder -->
+<div id="kmtCommonHeader"></div>
 
-<!-- Topbar Start (Visible on Mobile & Desktop) -->
-<div class="container-fluid px-3 px-lg-5 py-1 py-lg-0" style="background-color: #5A0E24;">
-    <div class="row gx-0 align-items-center">
-        <!-- Email & Phone (Email hidden on tiny mobile screens to save space, Phone visible) -->
-        <div class="col-6 col-lg-6 text-start">
-            <div class="d-flex align-items-center">
-                <a href="mailto:motor.worker@gmail.com" class="me-4 d-none d-md-inline-block" style="color: #FAF3E1;">
-                    <i class="fas fa-envelope me-2" style="color: #E4B028;"></i>motor.worker@gmail.com
-                </a>
-                <a href="tel:04742742818" class="me-0 small" style="color: #FAF3E1;">
-                    <i class="fas fa-phone-alt me-1 me-lg-2" style="color: #E4B028;"></i>0474-2742818
-                </a>
-            </div>
-        </div>
-
-        <!-- Social Icons (Desktop only) + Language Toggle Button (Mobile & Desktop) -->
-        <div class="col-6 col-lg-6 text-end">
-            <div class="d-inline-flex align-items-center social-icons" style="height: 40px;">
-                <a class="btn btn-sm btn-outline-light btn-square rounded-circle me-2 d-none d-lg-inline-flex" href=""><i class="fab fa-twitter fw-normal"></i></a>
-                <a class="btn btn-sm btn-outline-light btn-square rounded-circle me-2 d-none d-lg-inline-flex" href=""><i class="fab fa-facebook-f fw-normal"></i></a>
-                <a class="btn btn-sm btn-outline-light btn-square rounded-circle me-2 d-none d-lg-inline-flex" href=""><i class="fab fa-linkedin-in fw-normal"></i></a>
-                <a class="btn btn-sm btn-outline-light btn-square rounded-circle me-2 d-none d-lg-inline-flex" href=""><i class="fab fa-instagram fw-normal"></i></a>
-                <a class="btn btn-sm btn-outline-light btn-square rounded-circle d-none d-lg-inline-flex" href=""><i class="fab fa-youtube fw-normal"></i></a>
-                <!-- js/language.js will automatically place the Malayalam/English button right here! -->
-            </div>
-        </div>
-    </div>
-</div>
-<!-- Topbar End -->
-    <!-- Topbar End -->
-
-    <!-- Navbar Start -->
-    <div class="container-fluid nav-bar p-0">
-        <nav class="navbar navbar-expand-lg navbar-light bg-white px-4 px-lg-5 py-3 py-lg-0">
-            <a href="index.html" class="navbar-brand p-0">
-                <h1 class="display-8 m-0" style="color: #124D1C;"><img src="img/logo.png" class="img-fluid" alt="KMTWWFB logo">KMTWWFB</h1>
-            </a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
-                <span class="fa fa-bars"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarCollapse">
-                <div class="navbar-nav ms-auto py-0">
-                    <a href="index.html" class="nav-item nav-link">Home</a>
-                    <a href="about.html" class="nav-item nav-link">About</a>
-                    <a href="welfare.html" class="nav-item nav-link active">Welfare Benefits</a>
-
-                    <a href="gallery.html" class="nav-item nav-link">Gallery</a>
-                    <a href="contact.html" class="nav-item nav-link">Contact</a>
-                </div>
-                <button class="btn btn-md-square mb-3 mb-md-3 mb-lg-0 me-3" data-bs-toggle="modal" data-bs-target="#searchModal" style="background-color: #124D1C; color: #E4B028;"><i class="fas fa-search"></i></button>
-                <a href="login.html" class="btn rounded-pill py-2 px-4 px-lg-3 mb-3 mb-md-3 mb-lg-0" style="background-color: #124D1C; color: #FFFFFF;">ADMIN LOGIN</a>
-            </div>
-        </nav>
-    </div>
-    <!-- Navbar End -->
 
     <!-- Welfare Benefits Instruction Page Start -->
     <section class="instruction-page-section">
@@ -255,7 +202,16 @@
                                     <span><i class="fas fa-graduation-cap me-2"></i> Educational Scholarship</span>
                                     <span class="badge bg-success rounded-pill" style="font-size: 10px;">Open</span>
                                 </button>
-
+                                <!-- Special Benefit: Ruby Jubilee Labour Excellence Award (Open) -->
+<button type="button" class="list-group-item list-group-item-action scheme-nav-btn rounded-3 mb-1 d-flex align-items-center justify-content-between" data-scheme="ruby_jubilee">
+    <span><i class="fas fa-crown text-warning me-2"></i> Ruby Jubilee Award</span>
+    <span class="badge rounded-pill" style="background-color: #5A0E24; color: #ffd66b; font-size: 10px;">Special Benefits</span>
+</button>
+<!-- Special Benefit 2: All Kerala Women Empowerment Programme – Autorickshaw Scheme -->
+<button type="button" class="list-group-item list-group-item-action scheme-nav-btn rounded-3 mb-1 d-flex align-items-center justify-content-between" data-scheme="women_autorickshaw">
+    <span><i class="fas fa-taxi text-warning me-2"></i> Women Autorickshaw Scheme</span>
+    <span class="badge rounded-pill" style="background-color: #5A0E24; color: #ffd66b; font-size: 10px;">Special</span>
+</button>
                                 <!-- 2. Special Reward Scheme -->
                                 <button type="button" class="list-group-item list-group-item-action scheme-nav-btn rounded-3 mb-1 d-flex align-items-center justify-content-between" data-scheme="special_reward">
                                     <span><i class="fas fa-award me-2"></i> Special Reward Scheme</span>
@@ -942,7 +898,127 @@
                         { icon: "fas fa-university", name: "Bank Passbook", req: true, sub: "Mandatory (Max 2MB)" },
                         { icon: "fas fa-file-alt", name: "Other Documents", req: false, sub: "Supporting Files (Max 2MB)" }
                     ]
-                }
+                },
+                ruby_jubilee: {
+    isOpen: true,
+    badge: "SPECIAL BENEFIT • RUBY JUBILEE LABOUR EXCELLENCE AWARD",
+    title: "Ruby Jubilee Labour Excellence Award",
+    description: "Introduced by KMTWWFB to recognize the outstanding services of motor transport workers across Kerala. This special award scheme features 14 free autorickshaw awards (one from each district) and 26 cash awards of ₹25,000 each, along with official certificates and mementos.",
+    portalUrl: "https://kmtwwfb.kerala.gov.in/index.php",
+    portalBtnText: "Proceed to Ruby Jubilee Portal",
+    steps: [
+        { num: "01", title: "Employee Code", desc: "Fetch employee & membership profile" },
+        { num: "02", title: "Profile & Uploads", desc: "Vehicle, family & certificate uploads" },
+        { num: "03", title: "20-Question Quiz", desc: "Mandatory MCQ assessment" },
+        { num: "04", title: "Review & Submit", desc: "Get unique Application Number" }
+    ],
+    sections: [
+        {
+            icon: "fas fa-award",
+            title: "1. Award Categories & Eligibility Verification",
+            note: "Duplicate applications are strictly prevented as per approved KMTWWFB rules. Basic eligibility and contribution clearance status are verified automatically via Employee Code.",
+            items: [
+                "<strong>14 Free Autorickshaw Awards:</strong> One flagship autorickshaw award selected from each of the 14 districts in Kerala.",
+                "<strong>26 Cash Awards (₹25,000 Each):</strong> Cash prize of ₹25,000 along with an official certificate and memento for 26 selected workers.",
+                "<strong>Employee Code Fetch *:</strong> Enter your valid KMTWWFB Employee Code to automatically fetch membership date, monthly contribution details, and clearance status."
+            ]
+        },
+        {
+            icon: "fas fa-id-card-alt",
+            title: "2. Applicant, Family, Vehicle & Work Experience Details",
+            items: [
+                "<strong>Personal & Family Details:</strong> Full Name *, Date of Birth *, Residential Address *, Mobile Number *, Ration Card Category *, and Annual Income Details *.",
+                "<strong>Vehicle & Licensing Details:</strong> Driving Licence Number *, Badge Details *, Vehicle Details *, and Employer / Work Experience & Service History *."
+            ]
+        },
+        {
+            icon: "fas fa-tasks",
+            title: "3. Mandatory Application Questionnaire (20 MCQs)",
+            items: [
+                "<strong>20 Multiple-Choice Questions *:</strong> Applicants must complete a mandatory separate questionnaire page containing 20 MCQs covering general knowledge and the motor transport sector.",
+                "<strong>Save & Lock:</strong> Select answers and save them with your application; final submission is enabled only after completing all 20 questions."
+            ]
+        },
+        {
+            icon: "fas fa-check-double",
+            title: "4. Draft, Document Preview, Final Submit & Status Tracking",
+            items: [
+                "<strong>Save as Draft & Document Management:</strong> View, download, or replace uploaded documents before final submission. System alerts if any mandatory document is missing.",
+                "<strong>Unique Application Number:</strong> Review the entire application before final submit to generate a unique Application Number for verification, interview, ranking, and approval tracking."
+            ]
+        }
+    ],
+    documents: [
+        { icon: "fas fa-user-check", name: "Conduct Certificate", req: true, sub: "Mandatory (Max 2MB)" },
+        { icon: "fas fa-file-signature", name: "Self-Declaration", req: true, sub: "Signed Copy (Max 2MB)" },
+        { icon: "fas fa-envelope-open-text", name: "Recommendation Letter", req: true, sub: "As Applicable (Max 2MB)" },
+        { icon: "fas fa-file-contract", name: "NIOC Certificate", req: true, sub: "No Income / Objection Cert." },
+        { icon: "fas fa-rupee-sign", name: "Income / Asset Certificate", req: true, sub: "From Competent Authority" },
+        { icon: "fas fa-briefcase", name: "Employer Certificate", req: true, sub: "Work Experience Proof" }
+    ]
+},
+women_autorickshaw: {
+    isOpen: true,
+    badge: "SPECIAL BENEFIT • ALL KERALA WOMEN EMPOWERMENT PROGRAMME",
+    title: "All Kerala Women Empowerment Programme – Autorickshaw Scheme",
+    description: "Launched as part of KMTWWFB Ruby Jubilee celebrations to empower women across Kerala through self-employment. Under this scheme, up to 500 eligible women beneficiaries receive financial assistance via empanelled bank loans (minimum 90% bank loan + 10% beneficiary margin money) to purchase autorickshaws.",
+    portalUrl: "https://kmtwwfb.kerala.gov.in/index.php",
+    portalBtnText: "Proceed to Autorickshaw Scheme Portal",
+    steps: [
+        { num: "01", title: "Category & Profile", desc: "Member (Cat A) or Non-Member (Cat B)" },
+        { num: "02", title: "Bank & Documents", desc: "Select empanelled bank & upload files" },
+        { num: "03", title: "Scrutiny & Interview", desc: "Office verification & interview marks" },
+        { num: "04", title: "Loan & Delivery", desc: "90% bank loan, 10% margin & registration" }
+    ],
+    sections: [
+        {
+            icon: "fas fa-female",
+            title: "1. General Eligibility & Application Categories (500 Beneficiaries)",
+            note: "Applicants must be permanent women residents of Kerala aged between 18 and 50 years, and must not own a vehicle in their own name or their husband's name.",
+            items: [
+                "<strong>Category A – Registered KMTWWFB Members:</strong> Fetch profile via Employee Code *. Welfare Fund contribution arrears must not exceed 24 months. RTO recommendation letter verified during the second stage.",
+                "<strong>Category B – Non-Members / General Women:</strong> Available for women with a valid Driving Licence, or without a licence (must submit an undertaking to obtain and upload the Driving Licence within 90 days of loan approval).",
+                "<strong>Financial & Clearance Criteria:</strong> Willingness to pay 10% initial margin money, required CIBIL score & repayment capacity, Income Certificate *, and Police Clearance Certificate (NIOC) at the second stage."
+            ]
+        },
+        {
+            icon: "fas fa-university",
+            title: "2. Empanelled Bank Selection & Loan Structure (90% Loan + 10% Margin)",
+            items: [
+                "<strong>Empanelled Bank Selection *:</strong> Select your preferred Board-approved empanelled bank directly in the online application form.",
+                "<strong>Beneficiary Contribution (10%):</strong> The beneficiary must contribute 10% of the total on-road vehicle cost as initial margin money.",
+                "<strong>Bank Loan (Minimum 90%):</strong> The selected empanelled bank verifies CIBIL score/repayment capacity and provides a loan of at least 90% of the on-road cost directly to the dealer."
+            ]
+        },
+        {
+            icon: "fas fa-clipboard-check",
+            title: "3. Scrutiny, Interview, Vehicle Delivery & 90-Day Licence Rule",
+            items: [
+                "<strong>Verification & Interview:</strong> KMTWWFB officials scrutinize documents, conduct interviews, record interview marks, and publish the final approved beneficiary list.",
+                "<strong>90-Day Driving Licence Upload:</strong> Beneficiaries who applied without a Driving Licence must upload their valid licence within 90 days of loan approval.",
+                "<strong>Vehicle Delivery & KMTWWFB Registration:</strong> Upon vehicle delivery, complete the mandatory KMTWWFB vehicle registration and worker registration."
+            ]
+        },
+        {
+            icon: "fas fa-check-double",
+            title: "4. Draft Save, Submission & Real-Time Status Tracking",
+            items: [
+                "<strong>Save as Draft & Edit:</strong> Save your application as a draft, replace documents if needed, and review all details before final submission.",
+                "<strong>Unique Application Number:</strong> Duplicate applications are blocked. Submitting generates a unique Application Number to track office verification, bank loan approval, and vehicle distribution online."
+            ]
+        }
+    ],
+    documents: [
+        { icon: "fas fa-camera", name: "Passport-Size Photo", req: true, sub: "Mandatory (Max 2MB)" },
+        { icon: "fas fa-address-card", name: "Aadhaar Card", req: true, sub: "Identity Proof (Max 2MB)" },
+        { icon: "fas fa-book-open", name: "Ration Card", req: true, sub: "Address & Family Proof" },
+        { icon: "fas fa-university", name: "Bank Passbook", req: true, sub: "Copy with IFSC Details" },
+        { icon: "fas fa-id-badge", name: "Driving Licence / Undertaking", req: true, sub: "Or 90-Day Undertaking" },
+        { icon: "fas fa-rupee-sign", name: "Income & Caste Cert.", req: true, sub: "Caste Cert. if Applicable" },
+        { icon: "fas fa-users", name: "Form 1 Family & Nominee", req: true, sub: "Family & Nominee Details" }
+    ]
+},
+                
             };
 
             // Render Any of the 9 Schemes into the Exact Same Unified Layout
@@ -1073,7 +1149,9 @@ window.addEventListener("hashchange", function () {
         });
     </script>
         <script src="js/language.js"></script>
-        
+        <script src="js/navbar.js"></script>
+        <script src="js/search.js"></script>
+
 </body>
 
 </html>
