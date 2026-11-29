@@ -1,5 +1,130 @@
 (function () {
-    // 1. Common Topbar & Navbar HTML
+    // 1. Vehicle Preloader & Sticky Navbar CSS
+    if (!document.getElementById("kmtCommonComponentStyle")) {
+        const style = document.createElement("style");
+        style.id = "kmtCommonComponentStyle";
+        style.innerHTML = `
+            /* Vehicle Preloader Styles */
+            .kmt-vehicle-loader {
+                position: relative;
+                width: 180px;
+                height: 75px;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: flex-end;
+                overflow: hidden;
+            }
+            .kmt-bus-bounce {
+                position: relative;
+                font-size: 42px;
+                color: #124D1C;
+                animation: kmtVehicleBounce 0.45s infinite alternate ease-in-out;
+                margin-bottom: 4px;
+            }
+            .kmt-bus-bounce i {
+                filter: drop-shadow(0 4px 6px rgba(18, 77, 28, 0.25));
+            }
+            .kmt-wind-line {
+                position: absolute;
+                left: -24px;
+                height: 3px;
+                background-color: #E4B028;
+                border-radius: 4px;
+                animation: kmtWindMove 0.6s infinite linear;
+            }
+            .kmt-wind-line.line-1 {
+                top: 14px;
+                width: 18px;
+            }
+            .kmt-wind-line.line-2 {
+                top: 24px;
+                width: 12px;
+                animation-delay: 0.2s;
+            }
+            .kmt-road-track {
+                width: 100%;
+                height: 6px;
+                background-color: #5A0E24;
+                border-radius: 10px;
+                position: relative;
+                overflow: hidden;
+            }
+            .kmt-road-dashes {
+                position: absolute;
+                top: 2px;
+                left: 0;
+                width: 200%;
+                height: 2px;
+                background-image: linear-gradient(to right, #FAF3E1 50%, transparent 50%);
+                background-size: 24px 2px;
+                animation: kmtRoadScroll 0.55s linear infinite;
+            }
+            @keyframes kmtVehicleBounce {
+                0% { transform: translateY(0px) rotate(-1deg); }
+                100% { transform: translateY(-4px) rotate(1deg); }
+            }
+            @keyframes kmtRoadScroll {
+                0% { transform: translateX(0); }
+                100% { transform: translateX(-24px); }
+            }
+            @keyframes kmtWindMove {
+                0% { opacity: 1; transform: translateX(0); }
+                100% { opacity: 0; transform: translateX(-14px); }
+            }
+
+            /* Sticky Header Styles */
+            #kmtCommonHeader {
+                position: sticky !important;
+                top: 0 !important;
+                z-index: 1035 !important;
+                width: 100%;
+                background-color: #ffffff;
+                transition: box-shadow 0.25s ease;
+            }
+            #kmtCommonHeader.is-scrolled {
+                box-shadow: 0 4px 18px rgba(0, 0, 0, 0.12) !important;
+            }
+        `;
+        document.head.appendChild(style);
+    }
+
+    // 2. Replace existing #spinner (or inject at top of body) with Vehicle Preloader
+    const preloaderHTML = `
+    <!-- Vehicle Preloader Start -->
+    <div id="spinner" class="show position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex flex-column align-items-center justify-content-center" style="background-color: #FFFDF8; z-index: 99999;">
+        <div class="kmt-vehicle-loader">
+            <!-- Animated Vehicle -->
+            <div class="kmt-bus-bounce">
+                <i class="fas fa-bus-alt"></i>
+                <span class="kmt-wind-line line-1"></span>
+                <span class="kmt-wind-line line-2"></span>
+            </div>
+            <!-- Moving Road Track -->
+            <div class="kmt-road-track">
+                <div class="kmt-road-dashes"></div>
+            </div>
+        </div>
+    </div>
+    <!-- Vehicle Preloader End -->
+    `;
+
+    const existingSpinner = document.getElementById("spinner");
+    if (existingSpinner) {
+        existingSpinner.outerHTML = preloaderHTML;
+    } else if (document.body) {
+        document.body.insertAdjacentHTML("afterbegin", preloaderHTML);
+    }
+
+    // Automatically hide spinner smoothly after page finishes loading (fallback if main.js runs earlier)
+    window.addEventListener("load", function () {
+        setTimeout(function () {
+            const sp = document.getElementById("spinner");
+            if (sp) sp.classList.remove("show");
+        }, 350);
+    });
+
+    // 3. Common Topbar & Navbar HTML
     const commonHeaderHTML = `
     <!-- Topbar Start -->
     <div class="container-fluid px-3 px-lg-5 py-1 py-lg-0" style="background-color: #5A0E24;">
@@ -58,27 +183,7 @@
     <!-- Navbar End -->
     `;
 
-    // 2. Sticky CSS (Keeps Navbar pinned to top on scroll with subtle shadow)
-    if (!document.getElementById("kmtStickyNavbarStyle")) {
-        const style = document.createElement("style");
-        style.id = "kmtStickyNavbarStyle";
-        style.innerHTML = `
-            #kmtCommonHeader {
-                position: sticky !important;
-                top: 0 !important;
-                z-index: 1035 !important;
-                width: 100%;
-                background-color: #ffffff;
-                transition: box-shadow 0.25s ease;
-            }
-            #kmtCommonHeader.is-scrolled {
-                box-shadow: 0 4px 18px rgba(0, 0, 0, 0.12) !important;
-            }
-        `;
-        document.head.appendChild(style);
-    }
-
-    // 3. Inject into placeholder and auto-highlight current active page
+    // 4. Inject into placeholder and auto-highlight current active page
     const headerPlaceholder = document.getElementById("kmtCommonHeader");
     if (headerPlaceholder) {
         headerPlaceholder.innerHTML = commonHeaderHTML;
@@ -93,7 +198,6 @@
             }
         });
 
-        // Add subtle shadow when user scrolls down
         window.addEventListener("scroll", function () {
             if (window.scrollY > 20) {
                 headerPlaceholder.classList.add("is-scrolled");

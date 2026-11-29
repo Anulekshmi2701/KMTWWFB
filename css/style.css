@@ -1786,3 +1786,80 @@ background-repeat: no-repeat;
     background: transparent !important;
     mix-blend-mode: multiply; /* ചിത്രത്തിന്റെ വെളുത്ത ബാക്ക്ഗ്രൗണ്ട് കൂടി ബ്ലെൻഡ് ആയി പോകാൻ */
 }
+.kmt-vehicle-loader {
+    position: relative;
+    width: 180px;
+    height: 75px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    overflow: hidden;
+}
+
+.kmt-bus-bounce {
+    position: relative;
+    font-size: 42px;
+    color: #124D1C; /* KMTWWFB Green */
+    animation: kmtVehicleBounce 0.45s infinite alternate ease-in-out;
+    margin-bottom: 4px;
+}
+
+.kmt-bus-bounce i {
+    filter: drop-shadow(0 4px 6px rgba(18, 77, 28, 0.25));
+}
+
+/* Speed / Wind lines behind the vehicle */
+.kmt-wind-line {
+    position: absolute;
+    left: -24px;
+    height: 3px;
+    background-color: #E4B028; /* Gold Accent */
+    border-radius: 4px;
+    animation: kmtWindMove 0.6s infinite linear;
+}
+.kmt-wind-line.line-1 {
+    top: 14px;
+    width: 18px;
+}
+.kmt-wind-line.line-2 {
+    top: 24px;
+    width: 12px;
+    animation-delay: 0.2s;
+}
+
+/* Road Track */
+.kmt-road-track {
+    width: 100%;
+    height: 6px;
+    background-color: #5A0E24; /* Maroon Road */
+    border-radius: 10px;
+    position: relative;
+    overflow: hidden;
+}
+
+.kmt-road-dashes {
+    position: absolute;
+    top: 2px;
+    left: 0;
+    width: 200%;
+    height: 2px;
+    background-image: linear-gradient(to right, #FAF3E1 50%, transparent 50%);
+    background-size: 24px 2px;
+    animation: kmtRoadScroll 0.55s linear infinite;
+}
+
+@keyframes kmtVehicleBounce {
+    0% { transform: translateY(0px) rotate(-1deg); }
+    100% { transform: translateY(-4px) rotate(1deg); }
+}
+
+@keyframes kmtRoadScroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-24px); }
+}
+
+@keyframes kmtWindMove {
+    0% { opacity: 1; transform: translateX(0); }
+    100% { opacity: 0; transform: translateX(-14px); }
+}
