@@ -1050,16 +1050,15 @@ women_autorickshaw: {
                     sidebarPortalBtn.innerHTML = `<i class="fas fa-lock me-2"></i> Applications Closed`;
                 }
 
-                // 1. Render 4 Quick Step Cards
                 stepsGrid.innerHTML = data.steps.map(step => `
-                    <div class="col-6 col-md-3">
-                        <div class="step-mini-card text-center p-3 rounded-3 h-100">
-                            <div class="step-num mx-auto mb-2">${step.num}</div>
-                            <h6 class="fw-bold text-primary mb-1 small">${step.title}</h6>
-                            <p class="text-muted mb-0" style="font-size: 12px;">${step.desc}</p>
-                        </div>
-                    </div>
-                `).join("");
+    <div class="col-6 col-md-3">
+        <div class="step-mini-card text-center p-3 rounded-3 h-100">
+            <div class="step-num notranslate mx-auto mb-2">${step.num}</div>
+            <h6 class="fw-bold text-primary mb-1 small">${step.title}</h6>
+            <p class="text-muted mb-0" style="font-size: 12px;">${step.desc}</p>
+        </div>
+    </div>
+`).join("");
 
                 // 2. Render Interactive Accordion Sections
                 accordionContainer.innerHTML = data.sections.map((sec, idx) => {

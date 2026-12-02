@@ -67,10 +67,13 @@ document.addEventListener("DOMContentLoaded", function () {
         topbarRight.appendChild(langWrap);
     }
 
-    // Keep Brand & Icons unchanged during translation
-    document.querySelectorAll(".navbar-brand, .fa, .fas, .fab, .far, .bi").forEach(el => {
-        el.classList.add("notranslate");
-    });
+    // Protect Brand, Icons & Step Numbers (01, 02, 03...) from broken translation
+    function protectNonTranslatableElements() {
+        document.querySelectorAll(".navbar-brand, .step-num, .fa, .fas, .fab, .far, .bi").forEach(el => {
+            el.classList.add("notranslate");
+        });
+    }
+    protectNonTranslatableElements();
 
     // Hidden Google Translate Element
     if (!document.getElementById("google_translate_element")) {
@@ -80,7 +83,7 @@ document.addEventListener("DOMContentLoaded", function () {
         document.body.appendChild(gtDiv);
     }
 
-    // CSS with Malayalam Text Overlap Fix
+    // Topbar Dropdown CSS + Malayalam Alignment & Step Number Fixes
     const oldStyle = document.getElementById("kmtLangStyle");
     if (oldStyle) oldStyle.remove();
 
@@ -186,40 +189,51 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
         /* =========================================================
-           MALAYALAM LAYOUT & OVERLAP FIXES (When html.translated-ltr)
+           MALAYALAM LAYOUT & STEP NUMBER ALIGNMENT FIX
            ========================================================= */
         html.translated-ltr .step-mini-card,
         body.kmt-ml-active .step-mini-card {
-            height: auto !important;
-            min-height: 145px !important;
-            padding: 14px 10px !important;
+            height: 100% !important;
+            min-height: 155px !important;
+            padding: 16px 12px !important;
             display: flex !important;
             flex-direction: column !important;
             justify-content: flex-start !important;
             align-items: center !important;
+            text-align: center !important;
+        }
+        .step-num {
+            width: 36px !important;
+            height: 36px !important;
+            min-width: 36px !important;
+            min-height: 36px !important;
+            line-height: 36px !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            overflow: hidden !important;
+            white-space: nowrap !important;
+            flex-shrink: 0 !important;
+            margin-bottom: 10px !important;
         }
         html.translated-ltr .step-mini-card h6,
         body.kmt-ml-active .step-mini-card h6 {
-            font-size: 12.5px !important;
+            font-size: 13px !important;
             line-height: 1.45 !important;
-            margin-top: 6px !important;
+            margin-top: 0 !important;
             margin-bottom: 6px !important;
-            word-break: break-word !important;
             white-space: normal !important;
-            height: auto !important;
+            word-break: break-word !important;
         }
         html.translated-ltr .step-mini-card p,
         body.kmt-ml-active .step-mini-card p {
-            font-size: 11px !important;
+            font-size: 11.5px !important;
             line-height: 1.45 !important;
             margin-bottom: 0 !important;
             white-space: normal !important;
         }
-        html.translated-ltr .step-mini-card *,
-        body.kmt-ml-active .step-mini-card * {
-            line-height: 1.45 !important;
-        }
 
+        /* Hide Google Translate Top Bar & Highlights */
         .goog-te-banner-frame.skiptranslate, 
         .goog-te-balloon-frame, 
         #goog-gt-tt, 
@@ -252,21 +266,47 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    // Clean up stray Hindi characters caused by Google Translate on technical terms
-    function cleanStrayHindiArtifacts() {
+    // Keep Step Numbers (01, 02, 03, 04, 05) strictly intact & clean stray characters
+    function cleanStrayArtifacts() {
+        protectNonTranslatableElements();
+
+        // Force exact 01, 02, 03... numbers inside every .step-num circle
+        document.querySelectorAll(".step-mini-card").forEach((card, index) => {
+            const numCircle = card.querySelector(".step-num");
+            if (numCircle) {
+                numCircle.classList.add("notranslate");
+                const expectedNum = String(index + 1).padStart(2, "0");
+                if (numCircle.textContent.trim() !== expectedNum) {
+                    numCircle.textContent = expectedNum;
+                }
+            }
+        });
+
         if (localStorage.getItem("kmt_site_lang") !== "ml") return;
         const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
         let node;
         while ((node = walker.nextNode())) {
-            if (/[\u0900-\u097F]/.test(node.nodeValue)) {
-                node.nodeValue = node.nodeValue.replace(/प्रिशे/g, "പരിശോധന");
+            if (/[\u0900-\u097F\u0400-\u04FF]/.test(node.nodeValue)) {
+                node.nodeValue = node.nodeValue
+                    .replace(/प्रिशे/g, "പരിശോധന")
+                    .replace(/[\u0400-\u04FF]+/g, "")
+                    .trim();
             }
         }
     }
 
+    // Watch for dynamic content changes (e.g., switching schemes in welfare.html)
+    const observer = new MutationObserver(() => {
+        if (localStorage.getItem("kmt_site_lang") === "ml") {
+            cleanStrayArtifacts();
+        }
+    });
+    observer.observe(document.body, { childList: true, subtree: true });
+
     function triggerGoogleTranslate(lang) {
         localStorage.setItem("kmt_site_lang", lang);
         document.cookie = `googtrans=/en/${lang}; path=/;`;
+        protectNonTranslatableElements();
         applyExactNavbarTerms(lang);
         updateDropdownUI(lang);
 
@@ -277,7 +317,8 @@ document.addEventListener("DOMContentLoaded", function () {
                 combo.value = lang;
                 combo.dispatchEvent(new Event("change"));
                 clearInterval(interval);
-                setTimeout(cleanStrayHindiArtifacts, 1200);
+                setTimeout(cleanStrayArtifacts, 800);
+                setTimeout(cleanStrayArtifacts, 1800);
             }
             attempts++;
             if (attempts > 25) clearInterval(interval);
