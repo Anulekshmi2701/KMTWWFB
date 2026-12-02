@@ -80,7 +80,7 @@ document.addEventListener("DOMContentLoaded", function () {
         document.body.appendChild(gtDiv);
     }
 
-    // Topbar-Fitted Compact CSS & Exact Same-Width Option Box
+    // CSS with Malayalam Text Overlap Fix
     const oldStyle = document.getElementById("kmtLangStyle");
     if (oldStyle) oldStyle.remove();
 
@@ -145,7 +145,6 @@ document.addEventListener("DOMContentLoaded", function () {
             transform: rotate(180deg);
             color: #124D1C;
         }
-        /* Option Box with EXACT same width (118px) */
         .kmt-lang-menu {
             position: absolute;
             top: calc(100% + 6px);
@@ -185,6 +184,42 @@ document.addEventListener("DOMContentLoaded", function () {
             background-color: #124D1C;
             color: #ffd66b;
         }
+
+        /* =========================================================
+           MALAYALAM LAYOUT & OVERLAP FIXES (When html.translated-ltr)
+           ========================================================= */
+        html.translated-ltr .step-mini-card,
+        body.kmt-ml-active .step-mini-card {
+            height: auto !important;
+            min-height: 145px !important;
+            padding: 14px 10px !important;
+            display: flex !important;
+            flex-direction: column !important;
+            justify-content: flex-start !important;
+            align-items: center !important;
+        }
+        html.translated-ltr .step-mini-card h6,
+        body.kmt-ml-active .step-mini-card h6 {
+            font-size: 12.5px !important;
+            line-height: 1.45 !important;
+            margin-top: 6px !important;
+            margin-bottom: 6px !important;
+            word-break: break-word !important;
+            white-space: normal !important;
+            height: auto !important;
+        }
+        html.translated-ltr .step-mini-card p,
+        body.kmt-ml-active .step-mini-card p {
+            font-size: 11px !important;
+            line-height: 1.45 !important;
+            margin-bottom: 0 !important;
+            white-space: normal !important;
+        }
+        html.translated-ltr .step-mini-card *,
+        body.kmt-ml-active .step-mini-card * {
+            line-height: 1.45 !important;
+        }
+
         .goog-te-banner-frame.skiptranslate, 
         .goog-te-balloon-frame, 
         #goog-gt-tt, 
@@ -203,15 +238,30 @@ document.addEventListener("DOMContentLoaded", function () {
         if (!currentTextEl) return;
         if (lang === "ml") {
             currentTextEl.textContent = "മലയാളം";
+            document.body.classList.add("kmt-ml-active");
         } else if (lang === "en") {
             currentTextEl.textContent = "English";
+            document.body.classList.remove("kmt-ml-active");
         } else {
             currentTextEl.textContent = "Language";
+            document.body.classList.remove("kmt-ml-active");
         }
 
         menuItems.forEach(item => {
             item.classList.toggle("active", item.getAttribute("data-value") === lang);
         });
+    }
+
+    // Clean up stray Hindi characters caused by Google Translate on technical terms
+    function cleanStrayHindiArtifacts() {
+        if (localStorage.getItem("kmt_site_lang") !== "ml") return;
+        const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
+        let node;
+        while ((node = walker.nextNode())) {
+            if (/[\u0900-\u097F]/.test(node.nodeValue)) {
+                node.nodeValue = node.nodeValue.replace(/प्रिशे/g, "പരിശോധന");
+            }
+        }
     }
 
     function triggerGoogleTranslate(lang) {
@@ -227,6 +277,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 combo.value = lang;
                 combo.dispatchEvent(new Event("change"));
                 clearInterval(interval);
+                setTimeout(cleanStrayHindiArtifacts, 1200);
             }
             attempts++;
             if (attempts > 25) clearInterval(interval);
